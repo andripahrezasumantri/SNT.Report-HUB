@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOP & TALK KALIMANTAN // REPORT HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #FFFDF7;
+      --brutal-black: #121212;
+      --accent-yellow: #FFDE59;
+      --accent-pink: #FF66C4;
+      --accent-cyan: #5CE1E6;
+      --accent-lime: #7ED957;
+      --accent-orange: #FF914D;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(#121212 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--brutal-black);
+    }
+
+    .font-mono-brutal {
+      font-family: 'Space Mono', monospace;
+    }
+
+    .brutal-box {
+      border: 3px solid var(--brutal-black);
+      box-shadow: 6px 6px 0px 0px var(--brutal-black);
+    }
+
+    .brutal-box-sm {
+      border: 2.5px solid var(--brutal-black);
+      box-shadow: 4px 4px 0px 0px var(--brutal-black);
+    }
+
+    .brutal-btn {
+      border: 2.5px solid var(--brutal-black);
+      box-shadow: 4px 4px 0px 0px var(--brutal-black);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .brutal-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px 0px var(--brutal-black);
+    }
+
+    .brutal-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px 0px var(--brutal-black);
+    }
+
+    .brutal-card {
+      border: 3px solid var(--brutal-black);
+      box-shadow: 6px 6px 0px 0px var(--brutal-black);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .brutal-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 9px 9px 0px 0px var(--brutal-black);
+    }
+
+    .brutal-input {
+      border: 2.5px solid var(--brutal-black);
+      box-shadow: 3px 3px 0px 0px var(--brutal-black);
+      background-color: #FFFFFF;
+    }
+
+    .brutal-input:focus {
+      outline: none;
+      background-color: #FFFBEB;
+      box-shadow: 4px 4px 0px 0px var(--brutal-black);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#FFDE59] selection:text-black">
+
+  <!-- Top Strip with Real-Time Clock & Day -->
+  <div class="bg-[#121212] text-[#FFDE59] py-1.5 px-4 border-b-[3px] border-black font-mono-brutal text-xs font-bold tracking-wider uppercase">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <span>★ CENTRALIZED REPORT DIRECTORY // SHOP & TALK KALIMANTAN</span>
+      <span id="liveClock" class="text-[#5CE1E6] bg-white/10 px-2 py-0.5 border border-[#5CE1E6]/40">
+        MEMUAT WAKTU...
+      </span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-[#FFDE59] border-b-[3px] border-[#121212] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 bg-[#FF66C4] brutal-box-sm flex items-center justify-center font-bold text-xl tracking-tighter -rotate-2">
+          SnT
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight uppercase leading-none">
+            REPORT HUB
+          </h1>
+          <p class="font-mono-brutal text-xs font-bold mt-1 bg-white inline-block px-2 py-0.5 border-2 border-[#121212]">
+            ALL DASHBOARD • XLS • FORMS IN ONE PLACE
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="fetchReports()" title="Refresh Data" class="brutal-btn bg-white hover:bg-[#5CE1E6] p-2.5 font-bold cursor-pointer">
+          <svg id="refreshIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
+
+        <button onclick="openAddModal()" class="brutal-btn bg-[#7ED957] hover:bg-[#6bc944] px-4 py-2.5 font-bold text-sm uppercase tracking-wide flex items-center gap-2 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Tambah Report
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- Filter & Search Control Box -->
+    <div class="bg-[#5CE1E6] brutal-box p-4 sm:p-5 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-6 relative">
+          <label class="block font-mono-brutal text-[11px] font-bold uppercase mb-1">Cari Report / PIC / Catatan</label>
+          <div class="relative">
+            <input type="text" id="searchInput" oninput="renderReports()" placeholder="Ketik kata kunci..." class="brutal-input w-full pl-10 pr-4 py-2.5 text-sm font-bold">
+            <svg class="w-5 h-5 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <label class="block font-mono-brutal text-[11px] font-bold uppercase mb-1">Format File</label>
+          <select id="filterTipe" onchange="renderReports()" class="brutal-input w-full px-3 py-2.5 text-sm font-bold cursor-pointer">
+            <option value="ALL">SEMUA FORMAT</option>
+            <option value="Excel / Spreadsheet">EXCEL / SPREADSHEET</option>
+            <option value="Dashboard">DASHBOARD</option>
+            <option value="Form Isian">FORM ISIAN</option>
+            <option value="Lainnya">LAINNYA</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label class="block font-mono-brutal text-[11px] font-bold uppercase mb-1">Periode Update</label>
+          <select id="filterFrekuensi" onchange="renderReports()" class="brutal-input w-full px-3 py-2.5 text-sm font-bold cursor-pointer">
+            <option value="ALL">SEMUA PERIODE</option>
+            <option value="Harian">HARIAN</option>
+            <option value="Mingguan">MINGGUAN</option>
+            <option value="Bulanan">BULANAN</option>
+            <option value="Ad-hoc">AD-HOC / INSIDENTAL</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <div id="reportCount" class="font-mono-brutal text-xs font-bold bg-[#121212] text-white px-3 py-1.5 uppercase">
+        MEMUAT DATA...
+      </div>
+      <div class="font-mono-brutal text-xs font-bold bg-white border-2 border-[#121212] px-3 py-1">
+        KLIK "BUKA ↗" UNTUK AKSES LANGSUNG
+      </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white brutal-box p-5 h-52 animate-pulse">
+        <div class="h-6 bg-slate-200 w-1/3 mb-4 border-2 border-black"></div>
+        <div class="h-8 bg-slate-200 w-3/4 mb-3"></div>
+        <div class="h-12 bg-slate-200 w-full"></div>
+      </div>
+      <div class="bg-white brutal-box p-5 h-52 animate-pulse">
+        <div class="h-6 bg-slate-200 w-1/3 mb-4 border-2 border-black"></div>
+        <div class="h-8 bg-slate-200 w-3/4 mb-3"></div>
+        <div class="h-12 bg-slate-200 w-full"></div>
+      </div>
+      <div class="bg-white brutal-box p-5 h-52 animate-pulse">
+        <div class="h-6 bg-slate-200 w-1/3 mb-4 border-2 border-black"></div>
+        <div class="h-8 bg-slate-200 w-3/4 mb-3"></div>
+        <div class="h-12 bg-slate-200 w-full"></div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="reportsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white brutal-box p-12 text-center">
+      <div class="inline-block bg-[#FF914D] border-2 border-black px-4 py-1 font-mono-brutal font-bold text-sm mb-3">
+        404 // DATA KOSONG
+      </div>
+      <h3 class="text-xl font-bold uppercase mb-2">Belum Ada Report Ditemukan</h3>
+      <p class="text-sm font-medium text-slate-700 mb-5">Coba ubah kata kunci pencarian atau tambahkan link report baru.</p>
+      <button onclick="resetFilters()" class="brutal-btn bg-[#FFDE59] px-5 py-2.5 font-bold text-sm uppercase cursor-pointer">
+        Reset Filter
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t-[3px] border-[#121212] py-4 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 font-mono-brutal text-xs font-bold">
+      <span>SHOP & TALK KALIMANTAN // CENTRAL REPORT PORTAL</span>
+      <span>POWERED BY APS Design System</span>
+    </div>
+  </footer>
+
+  <!-- Modal Tambah / Edit Report -->
+  <div id="reportModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-[#FFFDF7] brutal-box max-w-lg w-full overflow-hidden">
+      <div id="modalHeader" class="bg-[#FF66C4] border-b-[3px] border-[#121212] px-6 py-4 flex items-center justify-between">
+        <h2 id="modalTitle" class="text-xl font-bold uppercase tracking-tight">Tambah Link Report Baru</h2>
+        <button onclick="closeModal()" class="brutal-btn bg-white p-1.5 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="reportForm" onsubmit="submitReport(event)" class="p-6 space-y-4">
+        <input type="hidden" id="inputId">
+
+        <div>
+          <label class="block font-mono-brutal text-xs font-bold uppercase mb-1">Judul Report *</label>
+          <input type="text" id="inputJudul" required placeholder="Contoh: Report Sales SnT Harian" class="brutal-input w-full px-3 py-2 text-sm font-bold">
+        </div>
+
+        <div>
+          <label class="block font-mono-brutal text-xs font-bold uppercase mb-1">URL / Link Report *</label>
+          <input type="url" id="inputLink" required placeholder="https://docs.google.com/..." class="brutal-input w-full px-3 py-2 text-sm font-mono-brutal">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono-brutal text-xs font-bold uppercase mb-1">Jenis Format</label>
+            <select id="inputTipe" class="brutal-input w-full px-3 py-2 text-sm font-bold cursor-pointer">
+              <option value="Excel / Spreadsheet">Excel / Spreadsheet</option>
+              <option value="Dashboard">Dashboard</option>
+              <option value="Form Isian">Form Isian</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono-brutal text-xs font-bold uppercase mb-1">Periode Update</label>
+            <select id="inputFrekuensi" class="brutal-input w-full px-3 py-2 text-sm font-bold cursor-pointer">
+              <option value="Harian">Harian</option>
+              <option value="Mingguan">Mingguan</option>
+              <option value="Bulanan">Bulanan</option>
+              <option value="Ad-hoc">Ad-hoc / Insidental</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono-brutal text-xs font-bold uppercase mb-1">PIC / Instruksi Dari</label>
+          <input type="text" id="inputPic" placeholder="Contoh: Tim Ops / Manajemen" class="brutal-input w-full px-3 py-2 text-sm font-bold">
+        </div>
+
+        <div>
+          <label class="block font-mono-brutal text-xs font-bold uppercase mb-1">Catatan Singkat</label>
+          <textarea id="inputCatatan" rows="2" placeholder="Contoh: Wajib diisi sebelum jam 17.00" class="brutal-input w-full px-3 py-2 text-sm font-medium"></textarea>
+        </div>
+
+        <div class="pt-4 border-t-[3px] border-[#121212] flex justify-end gap-3">
+          <button type="button" onclick="closeModal()" class="brutal-btn bg-white px-4 py-2 font-bold text-sm uppercase cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" id="btnSubmit" class="brutal-btn bg-[#7ED957] px-5 py-2 font-bold text-sm uppercase cursor-pointer">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Password (Edit & Hapus) -->
+  <div id="authModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+    <div class="bg-[#FFFDF7] brutal-box max-w-sm w-full overflow-hidden">
+      <div class="bg-[#FF914D] border-b-[3px] border-[#121212] px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <h3 class="font-bold text-base uppercase tracking-tight">Akses Terkunci</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="brutal-btn bg-white p-1 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="verifyPassword(event)" class="p-5 space-y-4">
+        <p id="authDesc" class="text-xs font-bold text-slate-800 leading-relaxed">
+          Masukkan password admin untuk melanjutkan aksi ini.
+        </p>
+
+        <div>
+          <input type="password" id="authPasswordInput" required placeholder="Ketik password..." class="brutal-input w-full px-3 py-2.5 text-sm font-mono-brutal font-bold">
+          <p id="authError" class="hidden text-xs font-mono-brutal font-bold text-red-600 mt-1.5">
+            ✖ PASSWORD SALAH! COBA LAGI.
+          </p>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeAuthModal()" class="brutal-btn bg-white px-3.5 py-2 font-bold text-xs uppercase cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="brutal-btn bg-[#FFDE59] hover:bg-[#7ED957] px-4 py-2 font-bold text-xs uppercase cursor-pointer">
+            Buka Kunci
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#121212] text-[#FFDE59] border-[3px] border-[#FFDE59] px-4 py-3 font-mono-brutal text-xs font-bold uppercase shadow-lg hidden z-50">
+    BERHASIL!
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7InjcLtrSdMRtqOZSQsXQVeVN9ndrBQA6XDziJolgiJumD4neou0oeLZrrTSnNTKT/exec';
+    const PASS_KEY = 'hidup890hagia';
+
+    let allReports = [];
+    let pendingAction = null;
+
+    // Real-Time Clock & Hari (Bahasa Indonesia)
+    function updateLiveClock() {
+      const now = new Date();
+      const hariList = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+      const bulanList = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+
+      const hari = hariList[now.getDay()];
+      const tgl = String(now.getDate()).padStart(2, '0');
+      const bulan = bulanList[now.getMonth()];
+      const tahun = now.getFullYear();
+
+      const jam = String(now.getHours()).padStart(2, '0');
+      const menit = String(now.getMinutes()).padStart(2, '0');
+      const detik = String(now.getSeconds()).padStart(2, '0');
+
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) {
+        clockEl.textContent = `${hari}, ${tgl} ${bulan} ${tahun} • ${jam}:${menit}:${detik}`;
+      }
+    }
+
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    function getBadgeColor(tipe) {
+      switch(tipe) {
+        case 'Excel / Spreadsheet': return 'bg-[#7ED957]';
+        case 'Dashboard': return 'bg-[#5CE1E6]';
+        case 'Form Isian': return 'bg-[#FF66C4]';
+        default: return 'bg-[#FF914D]';
+      }
+    }
+
+    function formatTanggal(tgl) {
+      if (!tgl) return '-';
+      const dateObj = new Date(tgl);
+      if (isNaN(dateObj.getTime())) return tgl;
+      
+      return dateObj.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    async function fetchReports() {
+      const refreshIcon = document.getElementById('refreshIcon');
+      refreshIcon.classList.add('animate-spin');
+      document.getElementById('loadingState').classList.remove('hidden');
+      document.getElementById('reportsGrid').classList.add('hidden');
+      document.getElementById('emptyState').classList.add('hidden');
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const json = await res.json();
+        if (json.status === 'success') {
+          allReports = json.data;
+        } else {
+          alert('Gagal memuat data: ' + json.message);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Gagal terhubung ke server Google Apps Script.');
+      } finally {
+        refreshIcon.classList.remove('animate-spin');
+        renderReports();
+      }
+    }
+
+    function renderReports() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const filterTipe = document.getElementById('filterTipe').value;
+      const filterFrek = document.getElementById('filterFrekuensi').value;
+
+      const filtered = allReports.filter(item => {
+        const matchSearch = 
+          (item.judul || '').toLowerCase().includes(search) ||
+          (item.catatan || '').toLowerCase().includes(search) ||
+          (item.pic || '').toLowerCase().includes(search);
+        const matchTipe = filterTipe === 'ALL' || item.tipe === filterTipe;
+        const matchFrek = filterFrek === 'ALL' || item.frekuensi === filterFrek;
+        return matchSearch && matchTipe && matchFrek;
+      });
+
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('reportCount').textContent = `MENAMPILKAN ${filtered.length} DARI ${allReports.length} REPORT`;
+
+      const grid = document.getElementById('reportsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white brutal-card flex flex-col justify-between">
+          <div>
+            <div class="border-b-[3px] border-[#121212] px-4 py-2.5 flex items-center justify-between gap-2 bg-[#F4F4F0]">
+              <span class="font-mono-brutal text-[11px] font-bold uppercase px-2.5 py-0.5 border-2 border-[#121212] ${getBadgeColor(item.tipe)}">
+                ${item.tipe}
+              </span>
+              <span class="font-mono-brutal text-[11px] font-bold uppercase bg-white px-2 py-0.5 border-2 border-[#121212]">
+                ${item.frekuensi}
+              </span>
+            </div>
+
+            <div class="p-5">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="hover:underline decoration-[3px] decoration-[#FF66C4]">
+                <h3 class="font-bold text-xl leading-snug mb-2.5 line-clamp-2">
+                  ${item.judul}
+                </h3>
+              </a>
+
+              <div class="bg-[#FFFBEB] border-2 border-[#121212] p-3 text-xs font-medium leading-relaxed mb-4">
+                ${item.catatan ? item.catatan : '<span class="italic text-slate-500">Tidak ada catatan khusus.</span>'}
+              </div>
+
+              <div class="font-mono-brutal text-[11px] font-bold text-slate-700 flex flex-wrap gap-y-1 justify-between">
+                <span>PIC: <span class="bg-[#FFDE59] px-1.5 py-0.5 border border-black text-black">${item.pic || '-'}</span></span>
+                <span>UPD: ${formatTanggal(item.tanggal_update)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t-[3px] border-[#121212] p-3 bg-[#FFFDF7] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button onclick="copyLink('${item.link}')" title="Salin Link" class="brutal-btn bg-white hover:bg-[#FFDE59] p-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+              </button>
+
+              <button onclick="requestAuth('edit', '${item.id}')" title="Edit Report (Perlu Password)" class="brutal-btn bg-white hover:bg-[#5CE1E6] p-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+              </button>
+
+              <button onclick="requestAuth('delete', '${item.id}')" title="Hapus Report (Perlu Password)" class="brutal-btn bg-white hover:bg-[#FF66C4] p-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+              </button>
+            </div>
+
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-[#FFDE59] hover:bg-[#5CE1E6] px-3.5 py-2 font-mono-brutal text-xs font-bold uppercase flex items-center gap-1.5">
+              BUKA
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function requestAuth(type, id) {
+      if (sessionStorage.getItem('snt_unlocked') === PASS_KEY) {
+        executeProtectedAction(type, id);
+        return;
+      }
+
+      pendingAction = { type, id };
+      document.getElementById('authPasswordInput').value = '';
+      document.getElementById('authError').classList.add('hidden');
+      document.getElementById('authDesc').textContent = type === 'edit' 
+        ? 'Masukkan password untuk mengedit detail atau link report ini.' 
+        : 'Masukkan password untuk menghapus report ini dari daftar.';
+      
+      document.getElementById('authModal').classList.remove('hidden');
+      document.getElementById('authModal').classList.add('flex');
+      setTimeout(() => document.getElementById('authPasswordInput').focus(), 100);
+    }
+
+    function verifyPassword(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('authPasswordInput').value;
+
+      if (inputPass === PASS_KEY) {
+        sessionStorage.setItem('snt_unlocked', PASS_KEY);
+        const actionToRun = pendingAction;
+        closeAuthModal();
+        if (actionToRun) {
+          executeProtectedAction(actionToRun.type, actionToRun.id);
+        }
+      } else {
+        document.getElementById('authError').classList.remove('hidden');
+        document.getElementById('authPasswordInput').select();
+      }
+    }
+
+    function executeProtectedAction(type, id) {
+      if (type === 'edit') {
+        openEditModal(id);
+      } else if (type === 'delete') {
+        const report = allReports.find(r => r.id == id);
+        deleteReport(id, report ? report.judul : 'Report ini');
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('flex');
+      pendingAction = null;
+    }
+
+    function openAddModal() {
+      document.getElementById('reportForm').reset();
+      document.getElementById('inputId').value = '';
+      document.getElementById('modalTitle').textContent = 'Tambah Link Report Baru';
+      document.getElementById('modalHeader').className = 'bg-[#FF66C4] border-b-[3px] border-[#121212] px-6 py-4 flex items-center justify-between';
+      document.getElementById('btnSubmit').textContent = 'Simpan Data';
+      document.getElementById('reportModal').classList.remove('hidden');
+      document.getElementById('reportModal').classList.add('flex');
+    }
+
+    function openEditModal(id) {
+      const report = allReports.find(r => r.id == id);
+      if (!report) return;
+
+      document.getElementById('inputId').value = report.id;
+      document.getElementById('inputJudul').value = report.judul || '';
+      document.getElementById('inputLink').value = report.link || '';
+      document.getElementById('inputTipe').value = report.tipe || 'Excel / Spreadsheet';
+      document.getElementById('inputFrekuensi').value = report.frekuensi || 'Harian';
+      document.getElementById('inputPic').value = report.pic === '-' ? '' : (report.pic || '');
+      document.getElementById('inputCatatan').value = report.catatan || '';
+
+      document.getElementById('modalTitle').textContent = 'Edit Link Report';
+      document.getElementById('modalHeader').className = 'bg-[#5CE1E6] border-b-[3px] border-[#121212] px-6 py-4 flex items-center justify-between';
+      document.getElementById('btnSubmit').textContent = 'Update Data';
+
+      document.getElementById('reportModal').classList.remove('hidden');
+      document.getElementById('reportModal').classList.add('flex');
+    }
+
+    async function submitReport(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const editId = document.getElementById('inputId').value;
+      const isEdit = Boolean(editId);
+
+      btn.disabled = true;
+      btn.textContent = isEdit ? 'MENGUPDATE...' : 'MENYIMPAN...';
+
+      const payload = {
+        action: isEdit ? 'edit' : 'add',
+        id: editId,
+        password: sessionStorage.getItem('snt_unlocked') || '',
+        judul: document.getElementById('inputJudul').value.trim(),
+        link: document.getElementById('inputLink').value.trim(),
+        tipe: document.getElementById('inputTipe').value,
+        frekuensi: document.getElementById('inputFrekuensi').value,
+        pic: document.getElementById('inputPic').value.trim(),
+        catatan: document.getElementById('inputCatatan').value.trim()
+      };
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          closeModal();
+          showToast(isEdit ? 'REPORT BERHASIL DIUPDATE!' : 'REPORT BERHASIL DITAMBAHKAN!');
+          fetchReports();
+        } else {
+          alert('Gagal menyimpan: ' + json.message);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Gagal terhubung ke Apps Script.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = isEdit ? 'Update Data' : 'Simpan Data';
+      }
+    }
+
+    async function deleteReport(id, judul) {
+      if (!confirm(`Yakin ingin menghapus "${judul}" dari daftar report?`)) return;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ 
+            action: 'delete', 
+            id: id,
+            password: sessionStorage.getItem('snt_unlocked') || ''
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          showToast('REPORT DIHAPUS!');
+          fetchReports();
+        } else {
+          alert('Gagal menghapus: ' + json.message);
+        }
+      } catch (err) {
+        alert('Gagal terhubung ke server.');
+      }
+    }
+
+    function copyLink(url) {
+      navigator.clipboard.writeText(url);
+      showToast('LINK DISALIN KE CLIPBOARD!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterTipe').value = 'ALL';
+      document.getElementById('filterFrekuensi').value = 'ALL';
+      renderReports();
+    }
+
+    function closeModal() {
+      document.getElementById('reportModal').classList.add('hidden');
+      document.getElementById('reportModal').classList.remove('flex');
+    }
+
+    fetchReports();
+  </script>
+</body>
+</html>
